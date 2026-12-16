@@ -74,7 +74,9 @@ def _ddgs(consulta: str) -> list[dict]:
     from ddgs import DDGS
     for backend in ("auto", "yahoo", "auto"):
         try:
-            crudos = DDGS(timeout=12).text(consulta, max_results=8, backend=backend)
+            # Región fija en español: desde servidores en EE. UU. (Render) los buscadores
+            # devolvían resultados locales sin relación con la consulta.
+            crudos = DDGS(timeout=12).text(consulta, region="es-es", max_results=8, backend=backend)
         except Exception as exc:  # noqa: BLE001
             log.warning("ddgs falló con %s: %s", backend, type(exc).__name__)
             time.sleep(1)

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rumbo · Orientador de cursos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <!-- Acceso -->
+  <main id="vista-acceso" class="acceso" hidden>
+    <section class="acceso-marca">
+      <p class="sello">Práctica 3 · LangChain</p>
+      <h1>Rumbo</h1>
+      <p class="lema">Un orientador que consulta guías propias, busca cursos actuales en la web y recuerda tus conversaciones.</p>
+      <ul class="rasgos">
+        <li><b>RAG</b> sobre guías internas, con cita de la fuente</li>
+        <li><b>Búsqueda web</b> y verificación de la página del curso</li>
+        <li><b>Historial</b> privado por usuario</li>
+      </ul>
+    </section>
+    <section class="acceso-panel">
+      <div class="pestanas" role="tablist">
+        <button role="tab" id="tab-login" aria-selected="true">Iniciar sesión</button>
+        <button role="tab" id="tab-registro" aria-selected="false">Crear cuenta</button>
+      </div>
+      <form id="form-acceso" autocomplete="on">
+        <label class="solo-registro" hidden>Nombre
+          <input name="nombre" maxlength="80" autocomplete="name">
+        </label>
+        <label>Correo
+          <input name="email" type="email" required autocomplete="email">
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" required minlength="8" autocomplete="current-password">
+        </label>
+        <button type="submit" class="primario" id="btn-acceso">Entrar</button>
+        <p id="aviso-acceso" class="aviso" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Chat -->
+  <div id="vista-chat" class="app" hidden>
+    <aside class="lateral">
+      <div class="lateral-cabeza">
+        <span class="logo">Rumbo</span>
+        <button id="btn-nueva" class="primario">+ Nueva conversación</button>
+      </div>
+      <p class="etiqueta">Tus conversaciones</p>
+      <nav id="lista" class="lista" aria-label="Conversaciones"></nav>
+      <div class="lateral-pie">
+        <span id="quien" class="quien"></span>
+        <button id="btn-salir" class="enlace">Cerrar sesión</button>
+      </div>
+    </aside>
+    <section class="chat">
+      <header class="chat-cabeza">
+        <button id="btn-menu" class="enlace menu" aria-label="Mostrar conversaciones">☰</button>
+        <h2 id="titulo-chat">Nueva conversación</h2>
+        <button id="btn-borrar" class="enlace peligro" hidden>Eliminar</button>
+      </header>
+      <div id="mensajes" class="mensajes" aria-live="polite"></div>
+      <form id="form-mensaje" class="redactor">
+        <textarea id="entrada" rows="1" maxlength="2000" placeholder="Cuéntame tu objetivo, nivel y tiempo disponible…" required></textarea>
+        <button type="submit" class="primario" id="btn-enviar">Enviar</button>
+      </form>
+      <p class="pie-legal">Rumbo puede equivocarse. Verifica precios y fechas en la página del proveedor.</p>
+    </section>
+  </div>
+
+  <template id="t-vacio">
+    <div class="vacio">
+      <h3>¿Qué quieres aprender?</h3>
+      <p>Prueba con una de estas preguntas:</p>
+      <div class="sugerencias">
+        <button>¿Qué debo saber antes de empezar con análisis de datos?</button>
+        <button>Soy principiante, tengo 5 horas a la semana y quiero aprender Python gratis en español.</button>
+        <button>¿Con qué criterios evalúas un curso en línea?</button>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
